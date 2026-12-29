@@ -9,6 +9,68 @@
 </head>
 <body>
 
+  <!-- Start / Home Menu Screen -->
+  <div id="start-screen">
+    <div class="menu-left">
+      <div class="game-logo-card">
+        <svg viewBox="0 0 240 170" width="240" height="170">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff9933"/>
+              <stop offset="55%" stop-color="#fff4d6"/>
+              <stop offset="100%" stop-color="#138808"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="170" fill="url(#sky)"/>
+          <circle cx="185" cy="48" r="24" fill="#ffd166" opacity="0.9"/>
+          <!-- Helicopter -->
+          <g transform="translate(115, 22)">
+            <line x1="0" y1="4" x2="72" y2="4" stroke="#111" stroke-width="3.5"/>
+            <line x1="36" y1="4" x2="36" y2="12" stroke="#111" stroke-width="3"/>
+            <ellipse cx="36" cy="20" rx="22" ry="10" fill="#1c2541"/>
+            <path d="M38 14 Q52 14 54 20 L38 20 Z" fill="#87ceeb"/>
+            <line x1="14" y1="20" x2="-12" y2="16" stroke="#1c2541" stroke-width="4"/>
+            <line x1="-14" y1="8" x2="-10" y2="24" stroke="#111" stroke-width="2.5"/>
+            <line x1="20" y1="30" x2="52" y2="30" stroke="#111" stroke-width="2.5"/>
+          </g>
+          <!-- Character Portrait -->
+          <g transform="translate(68, 48)">
+            <path d="M-24 122 L-22 68 Q0 58 22 68 L24 122 Z" fill="#ffffff"/>
+            <path d="M-22 68 L-8 66 L-12 122 L-24 122 Z" fill="#ff7b00"/>
+            <path d="M22 68 L8 66 L12 122 L24 122 Z" fill="#ff7b00"/>
+            <rect x="-8" y="54" width="16" height="16" fill="#d8a47f"/>
+            <ellipse cx="0" cy="34" rx="21" ry="25" fill="#d8a47f"/>
+            <path d="M-21 26 Q-20 4 0 4 Q20 4 21 26 Q14 14 0 14 Q-14 14 -21 26 Z" fill="#f2f2f2"/>
+            <rect x="-15" y="26" width="12" height="8" fill="none" stroke="#222" stroke-width="2"/>
+            <rect x="3" y="26" width="12" height="8" fill="none" stroke="#222" stroke-width="2"/>
+            <line x1="-3" y1="30" x2="3" y2="30" stroke="#222" stroke-width="2"/>
+            <circle cx="-9" cy="30" r="1.8" fill="#111"/>
+            <circle cx="9" cy="30" r="1.8" fill="#111"/>
+            <path d="M-20 38 Q0 68 20 38 Q12 46 0 46 Q-12 46 -20 38 Z" fill="#f5f5f5"/>
+            <path d="M-12 42 Q0 38 12 42" stroke="#e0e0e0" stroke-width="3" fill="none"/>
+            <path d="M-6 47 Q0 51 6 47" stroke="#8a3d3d" stroke-width="2" fill="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="logo-title">बचपन से प्रधानमंत्री तक 3D</div>
+      <div class="logo-sub">ModiLife 3D • Helicopter & Open World</div>
+    </div>
+
+    <div class="menu-right">
+      <button id="play-btn" class="menu-btn btn-play">▶ PLAY GAME</button>
+      <button id="sound-btn" class="menu-btn btn-secondary">🔊 SOUND: ON</button>
+      <button id="info-btn" class="menu-btn btn-secondary">ℹ CONTROLS / INFO</button>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <h2>वडनगर गाँव लोड हो रहा है...</h2>
+    <div class="loader-bar"><div id="loader-fill"></div></div>
+    <p style="margin-top:10px; font-size:13px; color:#ccc;">चाय की केतली • रेल • रैली • संसद भवन</p>
+  </div>
+
+  <!-- In-Game HUD -->
   <div id="hud">
     <div class="panel">
       <div>अवस्था: <span id="stage" class="highlight">बचपन (चाय विक्रेता)</span></div>
@@ -17,14 +79,17 @@
     <div class="panel" style="text-align:right;">
       <div>लक्ष्य: <span id="goal">स्टेशन पर जाकर चाय बेचें</span></div>
       <div style="font-size:11px; color:#ccc;" id="zone-name">वडनगर गाँव</div>
+      <button id="pause-btn">🏠 MENU</button>
     </div>
   </div>
 
   <div id="toast"></div>
   <div id="prompt">काम करने के लिए बटन दबाएँ!</div>
 
-  <div id="joystick-zone"><div id="joystick-knob"></div></div>
-  <div id="action-btn">चाय / काम</div>
+  <div id="controls">
+    <div id="joystick-zone"><div id="joystick-knob"></div></div>
+    <div id="action-btn">चाय / काम</div>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="game.js"></script>
